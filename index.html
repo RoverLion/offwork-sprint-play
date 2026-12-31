@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>我要下班！· 试玩版</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="赶在下班前冲进电梯！试试单人开跑，或与最多 5 名人机体验职业三选一、隐藏内鬼和团队竞速。"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self' data:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'self'">
+<title>我要下班！· 试玩版</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="赶在下班前冲进电梯！试试单人练习，或与最多 5 名人机体验职业三选一、隐藏内鬼和团队竞速。"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self' data:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'self'">
 <link rel="icon" href="data:,"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent} [hidden]{display:none!important}
 :root{--ink:#14213d;--sun:#ffca31;--red:#f14d3f;--blue:#1f64d2}
 
@@ -753,19 +753,7 @@ h1 img{display:block;width:100%;height:auto}
 [data-art="done"]{--cell:calc(700% / 7) calc(700% / 7)}
 .avatar.av9,.avatar.av10{background-image:var(--pic-staff-extra);background-size:200% 100%;background-color:#ffdb8b}
 .avatar.av10{background-position:100% 0;background-color:#9ce5fb}
-#roster div:has(.party-icon){gap:2px}
-#roster .party-icon{width:16px;height:16px}
-#roster [data-team=red]{--team:#b9273d;--tint:#ffe2d1}
-#roster [data-team=blue]{--team:#1452b8;--tint:#d6f3ff}
-#roster div[data-team]{border-left:3px solid var(--team);padding-right:3px}
-#roster div[data-relation=ally]{background:var(--team);color:#fff;box-shadow:0 0 0 1px #fffdea,0 2px 0 #142341}
-#roster div[data-relation=self]{color:var(--ink);box-shadow:0 0 0 1px var(--team)}
-#roster div[data-relation=rival]:not(.target){background:var(--tint)}
-#roster div[data-team] strong{font-weight:1000}
-#roster div[data-team]{width:clamp(110px,30vw,166px)}
 @media(max-width:539px),(max-height:480px){#hud #roster div[data-team] .hunter-name{display:none}}
-#hud #roster div[data-team] strong{overflow:hidden;text-overflow:clip;font-size:11px}
-@media(min-width:540px) and (min-height:481px){#hud #roster div[data-team] strong{text-overflow:ellipsis}}
 #bulletin:not([hidden]){display:flex;align-items:center;gap:4px;position:relative;line-height:1.25}
 #bulletin[data-art]:not([data-art=""]){padding:3px 7px}
 #alerts #bulletin:is([data-meter=pot],[data-meter=rage]){padding-bottom:8px;color:white;border:2px solid #ffe88b;background:#3c2941}
@@ -787,13 +775,111 @@ h1 img{display:block;width:100%;height:auto}
 .gear-guide .party-icon{width:32px;height:32px}
 .gear-guide span{font-size:12px}
 @media(max-width:355px),(max-height:480px){
- #hud #roster div[data-team]{width:101px;gap:1px;padding-inline:1px;font-size:10px}
- #hud #roster .party-icon{width:14px;height:14px}
- #hud #roster div[data-team] strong{font-size:10px}
  #alerts #bulletin{font-size:11px}
  #boss[data-urgent=true] .summons::after{display:none}
  #boss[data-urgent=true] .summons{padding-block:0}
 }
+
+#hud{--list-width:clamp(124px,34vw,160px);--line:clamp(20px,2.88vh,24px)}
+#hud #squad{width:var(--list-width);gap:5px;max-width:none}
+#hud #roster{gap:3px}
+#hud #roster>div{
+ --stripe:#7f98bd;--surface:#fff6df;
+ display:flex;align-items:center;padding:0 4px 0 1px;gap:3px;position:relative;
+ width:100%;min-width:0;min-height:0;height:var(--line);border:1.5px solid #172442;
+ border-radius:12px 8px 8px 12px;
+ background:linear-gradient(#fff 0%,var(--surface) 82%);color:#142445;
+ box-shadow:inset 0 1px white,inset 0 -2px #4436191c,1px 2px #13203bbb;
+ font-size:clamp(10px,1.38vh,11px);text-shadow:none
+}
+#hud #roster div[data-team=red]{--stripe:#cf223e;--surface:#ffdfdc}
+#hud #roster div[data-team=blue]{--stripe:#115bbf;--surface:#cceaff}
+#hud #roster div[data-relation=ally]{
+ background:linear-gradient(180deg,color-mix(in srgb,var(--stripe) 68%,white),var(--stripe) 62%);
+ color:white;border-color:#122745;box-shadow:inset 0 0 0 1px #8affda,0 2px #13203bbb;
+ text-shadow:0 1px 1px #111d38
+}
+#hud #roster div.self{background:linear-gradient(#fffcac,#ffd646 58%,#ffb526);box-shadow:inset 0 0 0 1px #fff8c5,0 2px #15213c}
+#hud #roster div.target{outline:none;--surface:#ffbf91;border-color:#a6322b}
+#hud #roster div.target>span{padding:1px 3px;background:#ad2538;color:white;border-radius:5px}
+#hud #roster strong{font-weight:1000;text-overflow:ellipsis;line-height:1.28}
+#hud #roster div[data-team] strong{font-size:inherit;letter-spacing:-.15px}
+#hud #roster div>span{font-size:.95em;font-weight:900;letter-spacing:-.3px}
+#hud #roster .place{height:calc(var(--line) - 3px);width:calc(var(--line) - 3px);flex:none;display:grid;place-items:center;background:linear-gradient(#445987,#1b2949);border-radius:50%;color:white;font:900 11px/1 Arial,sans-serif}
+#hud #roster .place:is([data-place="1"],[data-place="2"],[data-place="3"]){
+ background:var(--pic-podium) var(--medal,0%) 0/400% 200% no-repeat;
+ height:var(--line);width:var(--line);margin-inline:-1.5px;color:transparent;border-radius:0;text-shadow:none
+}
+.place[data-place="2"]{--medal:calc(100% / 3)}
+.place[data-place="3"]{--medal:calc(200% / 3)}
+#hud #roster .place.absent{background:#405074}
+#hud .rank-face{display:inline-flex;position:relative;margin-right:4px;flex:none}
+#hud #roster .rank-face .avatar{width:calc(var(--line) - 4px);height:calc(var(--line) - 4px);border-radius:50%;border-width:1px}
+#hud #roster .rank-face .party-icon{position:absolute;right:-5px;bottom:-2px;width:12px;height:12px;filter:drop-shadow(0 1px 0 #10234355)}
+#hud #roster .rank-face .bot-portrait{margin:0}
+#hud #roster .rank-face .bot-badge{--bot-size:10px;top:-2px;right:-4px;bottom:auto}
+#counter[data-podium=yes]{background:linear-gradient(#fffce1,#ffde74)}
+#counter[data-podium=yes] #rank{color:#8d390b}
+#hud #counter{box-shadow:inset 0 2px white,inset 0 -3px #864a1726,0 3px #15213c}
+
+#hud #shot:not(:empty),#hud #effect:not(:empty){
+ display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;
+ border:1.6px solid #15213c;border-radius:10px;box-shadow:inset 0 1px #ffffff96,inset 0 -2px #16203a20,0 2px #16203a;
+ font-size:clamp(11px,1.45vh,13px);font-weight:900;line-height:1.3;padding:4px;
+ text-wrap:balance;overflow-wrap:anywhere
+}
+#hud #shot:not(:empty){text-align:left;word-break:keep-all;background:linear-gradient(#435982,#1e2946);color:#fffbdf}
+#hud #shot.hit:not(:empty){background:linear-gradient(#cbffe9,#64e7bd);color:#063c34}
+#hud #shot.blocked:not(:empty){background:linear-gradient(#e1ffff,#8ccfff);color:#123565}
+#hud #shot.reflected:not(:empty){background:linear-gradient(#f1d6ff,#cb97ff);color:#351c67}
+#hud #shot[data-icon]:not([data-icon=""])::before{
+ content:"";display:inline-block;flex:none;width:22px;height:22px;
+ background:var(--pic-podium) var(--medal,0%) 100%/400% 200% no-repeat
+}
+#shot[data-icon=block]{--medal:calc(100% / 3)}
+#shot[data-icon=return]{--medal:calc(200% / 3)}
+#shot[data-icon=sent]{--medal:100%}
+#hud #effect:not(:empty){padding:2px 3px;background:linear-gradient(#dbfff5,#8be9d5);color:#0a3842}
+#hud #effect.negative:not(:empty){background:linear-gradient(#ffedd1,#ff9b76);color:#631d14}
+
+#hud #alerts[data-multi=true]{left:auto;right:var(--edge);transform:none;max-width:calc(100% - var(--edge) * 2 - var(--list-width) - 9px);justify-items:end}
+#alerts #bulletin[data-tone]:not([data-tone=""]){
+ --tint:#b5f8ec;--fill:#008c85;isolation:isolate;max-width:100%;gap:6px;
+ border:2px solid #15213c;color:#122647;background:linear-gradient(172deg,#fffefa,var(--tint));
+ border-radius:14px 12px 12px 14px;box-shadow:inset 0 2px white,0 3px #19233e;
+ font-weight:1000;padding:4px 9px 8px 4px;line-height:1.35;text-align:left
+}
+#alerts #bulletin[data-tone=soon]:not([hidden]){--tint:#ffe07c;--fill:#ef8722}
+#alerts #bulletin[data-tone=danger]:not([hidden]){--tint:#ffb699;--fill:#d44337}
+#alerts #bulletin[data-tone=swap]:not([hidden]){--tint:#d1b9ff;--fill:#8157dc}
+#alerts #bulletin[data-tone]:not([data-tone=""])::before{width:28px;height:28px;filter:drop-shadow(0 2px 0 #10214338)}
+#alerts #bulletin:is([data-meter=soon],[data-meter=event])::after{
+ content:"";position:absolute;height:4px;bottom:3px;left:36px;right:8px;
+ background:linear-gradient(90deg,var(--fill) var(--progress),#243a552c var(--progress));border-radius:3px
+}
+#hud #note[data-threat]:not([data-threat=""]){background:linear-gradient(#fff0bf,#ffaf73);border-color:#782634;box-shadow:inset 0 2px #fff9dd,0 3px #782634}
+#hud #note.safe[data-threat]:not([data-threat=""]){background:linear-gradient(#ebfff3,#6cf1c7);border-color:#105955;box-shadow:0 3px #105955}
+@media(max-width:375px),(max-height:610px){
+ #hud{--list-width:111px;--line:20px}
+ #hud #roster>div{padding-right:2px;gap:2px;font-size:10px}
+ #hud #roster .rank-face .party-icon{width:11px;height:11px}
+ #hud #alerts{font-size:11px}
+ #hud #alerts #bulletin[data-tone]:not([data-tone=""])::before{width:23px;height:23px}
+ #hud #shot:not(:empty){padding:3px}
+}
+@media(max-height:480px) and (min-width:540px){
+ #hud{--list-width:120px;--line:18px}
+ #hud #roster{gap:2px}
+ #hud #alerts[data-multi=true]{max-width:31vw}
+ #hud #effect:not(:empty),#hud #shot:not(:empty){font-size:10px;padding:1px 4px}
+ #hud #shot[data-icon]:not([data-icon=""])::before{width:16px;height:16px}
+}
+@media(min-width:540px) and (min-height:481px){
+ #hud #alerts[data-multi=true]{max-width:min(33vw,350px)}
+}
+
+#hud[data-crowd=yes] #roster>div{height:var(--line);padding-block:0}
+#hud #roster .rank-face:has(.bot-badge) .party-icon{bottom:-3px}
 :root{--pic-cover:url("art-ab51bb0d40.webp");--pic-cover-wide:url("art-87220c1c4d.webp")}</style></head>
 <body>
 <main id="app">
@@ -805,7 +891,7 @@ h1 img{display:block;width:100%;height:auto}
  <h1><img src="art-d20311a6bd.webp" alt="我要下班！" width="2172" height="724"></h1>
  </div>
  <div class="startbar">
- <button class="primary" id="solo"><svg viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z"/></svg>单人开跑</button>
+ <button class="primary" id="solo"><svg viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z"/></svg>单人练习</button>
  <button id="bots"><i class="bot-badge" data-badge="entry" aria-hidden="true"></i>人机对战</button>
 
  </div>
@@ -832,7 +918,7 @@ h1 img{display:block;width:100%;height:auto}
    </svg>
   </div>
  </div>
- <div id="squad"><div id="roster"></div><span id="effect"></span><span id="shot" role="status"></span></div>
+ <div id="squad"><div id="roster" role="group" aria-label="实时排名"></div><span id="effect"></span><span id="shot" role="status"></span></div>
  <div id="mid" aria-live="polite"></div>
  <div id="alerts" aria-live="polite"><div id="road"></div><div id="note"></div><div id="bulletin" hidden></div></div>
  <div id="hints">左右拖动自由横移　上滑跳跃　下滑滑铲</div>
@@ -858,5 +944,5 @@ h1 img{display:block;width:100%;height:auto}
 <div id="overtime" hidden aria-hidden="true">加班</div>
 <div id="net" hidden></div>
 </main>
-<noscript><p style="position:fixed;top:0;left:0;right:0;z-index:9999;background:white;padding:1em">请使用支持 JavaScript 的浏览器打开试玩页。</p></noscript><script src="game-afcf9bf35c.js"></script>
+<noscript><p style="position:fixed;top:0;left:0;right:0;z-index:9999;background:white;padding:1em">请使用支持 JavaScript 的浏览器打开试玩页。</p></noscript><script src="game-3f6d87f0c0.js"></script>
 </body></html>
