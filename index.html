@@ -880,6 +880,27 @@ h1 img{display:block;width:100%;height:auto}
 
 #hud[data-crowd=yes] #roster>div{height:var(--line);padding-block:0}
 #hud #roster .rank-face:has(.bot-badge) .party-icon{bottom:-3px}
+
+#hud #alerts{
+ grid-template-columns:minmax(0,1fr);min-width:0;box-sizing:border-box
+}
+#hud #alerts[data-multi=true]{
+ width:calc(100% - var(--edge) * 2 - var(--list-width) - 9px);
+ max-width:clamp(170px,33vw,350px)
+}
+#hud #alerts :is(#note,#road,#bulletin){
+ box-sizing:border-box;min-width:0;width:fit-content;max-width:100%;
+ white-space:normal;word-break:normal;overflow-wrap:anywhere;line-break:auto
+}
+#hud #alerts #note[data-threat]:not([data-threat=""]){white-space:pre-line;word-break:keep-all;text-wrap:balance}
+#hud #alerts #bulletin{text-wrap:balance;word-break:keep-all}
+#hud #alerts #bulletin::before{flex-shrink:0}
+@media(max-width:360px),(max-height:420px){
+ #hud #alerts{gap:4px}
+ #hud #alerts :is(#road,#note,#bulletin){font-size:11px;line-height:1.25}
+ #hud #alerts #note[data-threat]:not([data-threat=""]){padding:4px 5px 4px 30px}
+ #hud #alerts #note[data-threat]:not([data-threat=""])::before{width:21px;height:21px;left:4px}
+}
 :root{--pic-cover:url("art-ab51bb0d40.webp");--pic-cover-wide:url("art-87220c1c4d.webp")}</style></head>
 <body>
 <main id="app">
@@ -944,5 +965,5 @@ h1 img{display:block;width:100%;height:auto}
 <div id="overtime" hidden aria-hidden="true">加班</div>
 <div id="net" hidden></div>
 </main>
-<noscript><p style="position:fixed;top:0;left:0;right:0;z-index:9999;background:white;padding:1em">请使用支持 JavaScript 的浏览器打开试玩页。</p></noscript><script src="game-3bd55abcf1.js"></script>
+<noscript><p style="position:fixed;top:0;left:0;right:0;z-index:9999;background:white;padding:1em">请使用支持 JavaScript 的浏览器打开试玩页。</p></noscript><script src="game-0c11f5e9d6.js"></script>
 </body></html>
