@@ -104,6 +104,12 @@ h1 img{display:block;width:100%;height:auto}
 #problem:empty{display:none}
 #net{position:absolute;z-index:12;text-align:center;top:max(4px,var(--safe-top));width:100%;background:#ffdf67;font-size:14px;padding:8px}
 #hud{pointer-events:none}
+#hud[data-pursuit="close"],#hud[data-pursuit="danger"]{
+ box-shadow:inset 0 0 0 3px #fc473c,inset 0 0 22px #ed1b3266
+}
+#hud[data-pursuit="danger"]{
+ box-shadow:inset 0 0 0 6px #e91631,inset 0 0 44px #fb1e37a8
+}
 #hud button{pointer-events:auto}
 #hud{--counter-w:clamp(74px,23vw,113px);--pause-w:46px;--pad:max(12px,var(--safe-top));--edge:max(clamp(8px,3.4vw,28px),var(--safe-left),var(--safe-right))}
 #exit{position:absolute;right:var(--edge);top:var(--pad);border-radius:15px;width:var(--pause-w);height:var(--pause-w)}
@@ -197,6 +203,8 @@ h1 img{display:block;width:100%;height:auto}
  background:var(--pic-toys) 100% 0 /300% 300% no-repeat
 }
 #note[data-threat="chair"]:before{background-position:0 50%}
+#note[data-threat="phone"]:before{content:"";background:var(--pic-desk) 50% 0/300% 300% no-repeat}
+#note[data-threat="shift"]:before{content:"";background:var(--pic-desk) 50% 100%/300% 300% no-repeat}
 #note[data-threat="refund"]:before,#note[data-threat="delivery"]:before{
  content:'';width:2em;height:2em;display:inline-block;vertical-align:middle;margin-right:4px;
  background:var(--pic-drops) 0 100% /200% 200% no-repeat
@@ -220,7 +228,8 @@ h1 img{display:block;width:100%;height:auto}
 .lobby [aria-pressed] .avatar{height:1.85em;width:1.85em;border:none;background-color:transparent}
 .lobby [aria-pressed="true"]{box-shadow:0 4px var(--ink),inset 0 0 0 3px #fff6a8}
 .lobby [aria-pressed="false"]{background:#f1f5ff}
-.lobby .options{display:flex;gap:6px;margin:8px 0 12px}
+.lobby .options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.lobby .options[aria-label="人机补位"] button,.lobby .options[aria-label="人机难度"] button{flex-basis:54px;font-size:14px}
 .lobby .options button{flex:1;padding:.4em 0;min-width:44px}
 .lobby .options [aria-pressed=true]:before{content:"✓";font-weight:1000}
 .lobby .setting{font-size:14px;font-weight:900;display:flex;align-items:center;gap:.6rem}
@@ -537,5 +546,5 @@ h1 img{display:block;width:100%;height:auto}
 <div id="overtime" hidden aria-hidden="true">加班</div>
 <div id="net" hidden></div>
 </main>
-<noscript><p style="position:fixed;top:0;left:0;right:0;z-index:9999;background:white;padding:1em">请使用支持 JavaScript 的浏览器打开试玩页。</p></noscript><script src="game-208f098efb.js"></script>
+<noscript><p style="position:fixed;top:0;left:0;right:0;z-index:9999;background:white;padding:1em">请使用支持 JavaScript 的浏览器打开试玩页。</p></noscript><script src="game-77a45ca26a.js"></script>
 </body></html>
