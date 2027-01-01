@@ -352,11 +352,31 @@ h1 img{display:block;width:100%;height:auto}
 }
 
 
-#belt{
+#lottery,#belt{
  --tall:clamp(68px,9.8vh,78px);--tile:calc(var(--tall) - 18px);
  position:absolute;bottom:calc(var(--safe-bottom) + clamp(14px,3vh,30px));
  left:var(--edge);right:var(--edge);max-width:388px;margin:auto;
  display:flex;justify-content:flex-end;align-items:stretch;gap:8px
+}
+#lottery{background:var(--ink);color:white;align-items:center;justify-content:space-between;
+ padding:9px 10px 11px 15px;border-radius:18px;box-shadow:0 3px 0 #091126}
+#lottery>div{flex:1;min-width:0;display:grid;gap:3px}
+#drawTitle{color:#ffe05b;font-weight:1000;font-size:16px}
+#drawInfo{font-size:13px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+#draw{min-height:44px;min-width:80px;padding:6px;font-size:16px;background:#ffe05b;
+ color:var(--ink);border:0;border-radius:12px;box-shadow:0 3px #e48a30;white-space:nowrap}
+#draw:disabled{background:#394668;color:#fff;box-shadow:none;filter:none;opacity:1}
+.die{background:#fff7d8;border-radius:8px;display:grid;place-items:center;
+ width:32px;height:32px;transform:rotate(-12deg);box-shadow:-2px 3px 0 #f5ad37;margin-right:4px}
+.die::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:#e64947;
+ box-shadow:8px 8px var(--ink),8px -8px var(--ink),-8px 8px var(--ink),-8px -8px var(--ink)}
+#lottery[data-result=gift] #drawTitle{color:#84ffd3}
+#lottery[data-result=sent] #drawTitle,#lottery[data-result=hit] #drawTitle{color:#ffb399}
+@media(prefers-reduced-motion:no-preference){
+ #lottery[data-roll="a"] .die{animation:draw-a .36s ease-out}
+ #lottery[data-roll="b"] .die{animation:draw-b .36s ease-out}
+ @keyframes draw-a{from{transform:rotate(-192deg)}}
+ @keyframes draw-b{from{transform:rotate(168deg)}}
 }
 #gesture{
  position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);
@@ -406,7 +426,10 @@ h1 img{display:block;width:100%;height:auto}
  @keyframes turn-back{from{transform:rotate(-360deg)}}
 }
 @media(max-width:355px),(max-height:565px){
- #belt{--tall:64px;--tile:44px;gap:6px;bottom:calc(var(--safe-bottom) + 11px)}
+ #lottery,#belt{--tall:64px;--tile:44px;gap:6px;bottom:calc(var(--safe-bottom) + 11px)}
+ #lottery{padding:7px 8px 9px 11px}
+ #drawInfo{font-size:12px}
+ #draw{min-width:72px;font-size:15px}
  #use{border-radius:17px;padding:4px 8px 4px 4px}
  #lock{font-size:11px}
  #use{gap:5px}
@@ -414,7 +437,7 @@ h1 img{display:block;width:100%;height:auto}
 @media(max-height:480px) and (min-width:540px){
  #course{display:flex;align-items:center;gap:12px;padding:4px 9px 6px}
  .where{gap:6px}.journey{margin-top:0;flex:1;min-width:60px}
- #belt{margin-right:0;max-width:clamp(286px,43vw,330px)}
+ #lottery,#belt{margin-right:0;max-width:clamp(286px,43vw,330px)}
  #gesture{left:auto;right:0;transform:none}
  #squad{gap:3px;max-width:22vw}
  #alerts[data-multi=true]{left:auto;right:var(--edge);transform:none;max-width:32vw;top:calc(var(--pad) + 62px);font-size:12px}
@@ -1003,6 +1026,11 @@ h1 img{display:block;width:100%;height:auto}
  <div id="mid" aria-live="polite"></div>
  <div id="alerts" aria-live="polite"><div id="road"></div><div id="note"></div><div id="bulletin" hidden></div></div>
  <div id="hints">左右拖动自由横移　上滑跳跃　下滑滑铲</div>
+ <section id="lottery" aria-label="场外抽奖" hidden>
+  <span class="die" aria-hidden="true"></span>
+  <div><strong id="drawTitle">场外抽奖</strong><span id="drawInfo" role="status"></span></div>
+  <button id="draw" aria-describedby="drawInfo">抽一次</button>
+ </section>
  <div id="belt" role="group" aria-label="随身道具">
   <span id="gesture" hidden><b id="tapCue">双击赛道</b>使用道具</span>
   <div id="use">
@@ -1025,5 +1053,5 @@ h1 img{display:block;width:100%;height:auto}
 <div id="overtime" hidden aria-hidden="true">加班</div>
 <div id="net" hidden></div>
 </main>
-<noscript>请使用支持 JavaScript 的浏览器打开试玩页。</noscript><script src="audio-5852c2db02.js"></script><script src="game-21909cd0d1.js"></script>
+<noscript>请使用支持 JavaScript 的浏览器打开试玩页。</noscript><script src="audio-5852c2db02.js"></script><script src="game-82905440c3.js"></script>
 </body></html>
