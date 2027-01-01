@@ -358,39 +358,37 @@ h1 img{display:block;width:100%;height:auto}
  left:var(--edge);right:var(--edge);max-width:388px;margin:auto;
  display:flex;justify-content:flex-end;align-items:stretch;gap:8px
 }
-#belt button{height:var(--tall);position:relative;border-radius:20px;padding:5px;line-height:1.1;
- box-shadow:inset 0 3px #ffffffa8,inset 0 -4px var(--lip),0 4px var(--ink),0 8px 0 #21123426}
-#belt button>*{pointer-events:none}
-#belt button:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 3px var(--lip),0 1px var(--ink)}
-#use{--lip:#ffd697;--tint:#ffe6a7;min-width:0;flex:1;display:flex;align-items:center;justify-content:flex-start;
- gap:clamp(5px,1.9vw,10px);background:#fffbeb;text-align:left}
+#gesture{
+ position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:5px;white-space:nowrap;pointer-events:none;
+ padding:5px 14px;color:#fff;background:var(--ink);border-radius:14px;
+ font-size:clamp(13px,3.5vw,15px);line-height:1.1;font-weight:800
+}
+#tapCue{color:#ffe05b;font-size:clamp(16px,4.5vw,19px);font-weight:1000}
+#use{--tint:#ffe6a7;min-width:0;flex:1;display:flex;align-items:center;
+ height:var(--tall);border-radius:18px;padding:6px 10px 6px 6px;line-height:1.1;
+ gap:clamp(5px,1.9vw,10px);background:#fffbebf5;border:2px solid var(--ink);
+ color:var(--ink);text-align:left;pointer-events:none}
 #use .slot{position:relative;display:grid;place-items:center;flex:none;height:var(--tile);width:var(--tile);
  border-radius:15px;background:radial-gradient(#fff9e7 1px,transparent 1.4px) 0 0 / 7px 7px,var(--tint);box-shadow:inset 0 2px #15244121}
 #use canvas{height:var(--tile);width:var(--tile);filter:drop-shadow(0 2px 0 #49285926)}
-#use[data-item=shield],#use[data-item=salary],#use[data-item=rebound]{--tint:#a2f2cf}
-#use[data-item=mail],#use[data-item=steal]{--tint:#b8edff}
-#use[data-item=delivery],#use[data-item=reverse]{--tint:#dfcdff}
-#use[data-item=refund],#use[data-item=trap],#use[data-item=chair]{--tint:#ffcebd}
+#use[data-group="加速"]{--tint:#45df92}
+#use[data-group="攻击"]{--tint:#ff655d}
+#use[data-group="防护"]{--tint:#62baff}
+#itemName[data-group]:not([data-group=""])::before{
+ content:attr(data-group);background:var(--tint);color:var(--ink);font-size:.76em;
+ padding:.12em .35em;border-radius:.35em;margin-right:.45em;vertical-align:.07em
+}
 #use .held{flex:1;min-width:0;display:grid;gap:3px;grid-template-columns:minmax(0,1fr)}
 #itemName{font-size:clamp(16px,4.8vw,20px);font-weight:1000;letter-spacing:.02em}
 #lock{color:#44506a;font-size:clamp(11px,3.3vw,13px);line-height:1.25;overflow-wrap:anywhere;text-wrap:pretty}
 #lock.ready{color:#8c380d;line-height:1.2}
 #use:not([data-item=""]) .held{padding-left:3px}
 #use:not([data-item=""]) .slot{border:1.5px solid #16234136}
-#use:not(:disabled) .held{border-right:2px dashed #dfc9a7;padding-right:3px}
-#use[data-item="shield"],#use[data-item="rebound"]{--lip:#8bd8c8}
-#use[data-item="shield"]:enabled #invoke,#use[data-item="rebound"]:enabled #invoke{
- background:linear-gradient(#83f5d8,#4cdcc4);box-shadow:inset 0 3px #cbfff0,inset 0 -4px #18ad99,0 2px var(--ink)
-}
 #lock:empty{display:none}
-#invoke{display:grid;place-content:center;flex:none;padding:0 9px;min-width:var(--tile);height:var(--tile);
- border:2px solid var(--ink);border-radius:15px;font-size:clamp(16px,4.5vw,20px);font-weight:1000;
- background:linear-gradient(#ffda54,#ff9939);box-shadow:inset 0 3px #fff6ad,inset 0 -4px #f27827,0 2px var(--ink)}
-#use:disabled{filter:none;opacity:1}
-#use:disabled #invoke{background:#e2e9eb;color:#44546a;border-color:#44546a;box-shadow:inset 0 -3px #c4ccd2}
-#use[data-item=""]{flex:0 1 auto;align-self:end;height:48px;padding:4px 14px 6px 6px;background:#fffcf1eb;--lip:#efd9b3;border-width:2px;border-radius:17px}
+#use[data-item=""]{flex:0 1 auto;align-self:end;height:48px;padding:4px 14px 6px 6px;background:#fffcf1eb;border-width:2px;border-radius:17px}
 #use[data-item=""] #itemName{font-size:14px}
-#use[data-item=""] canvas,#use[data-item=""] #invoke{display:none}
+#use[data-item=""] canvas{display:none}
 #use[data-item=""] .slot{background:none;border:2px dashed #70554b;box-shadow:none;border-radius:10px;width:30px;height:30px}
 #use[data-item=""] .slot:after{content:'+';font:bold 22px/1 Arial;color:#70554b}
 #note[data-threat=memo]::before,#note[data-threat=reverse]::before,#note[data-threat=steal]::before,#note[data-threat=trap]::before,
@@ -409,8 +407,7 @@ h1 img{display:block;width:100%;height:auto}
 }
 @media(max-width:355px),(max-height:565px){
  #belt{--tall:64px;--tile:44px;gap:6px;bottom:calc(var(--safe-bottom) + 11px)}
- #belt button{border-radius:17px;padding:4px}
- #invoke{padding:0 6px}
+ #use{border-radius:17px;padding:4px 8px 4px 4px}
  #lock{font-size:11px}
  #use{gap:5px}
 }
@@ -418,11 +415,11 @@ h1 img{display:block;width:100%;height:auto}
  #course{display:flex;align-items:center;gap:12px;padding:4px 9px 6px}
  .where{gap:6px}.journey{margin-top:0;flex:1;min-width:60px}
  #belt{margin-right:0;max-width:clamp(286px,43vw,330px)}
+ #gesture{left:auto;right:0;transform:none}
  #squad{gap:3px;max-width:22vw}
  #alerts[data-multi=true]{left:auto;right:var(--edge);transform:none;max-width:32vw;top:calc(var(--pad) + 62px);font-size:12px}
  #squad span#shot,#squad span#effect{font-size:11px;padding:2px}
  #itemName{font-size:16px}
- #invoke{font-size:15px}
 }
 
 
@@ -1007,11 +1004,11 @@ h1 img{display:block;width:100%;height:auto}
  <div id="alerts" aria-live="polite"><div id="road"></div><div id="note"></div><div id="bulletin" hidden></div></div>
  <div id="hints">左右拖动自由横移　上滑跳跃　下滑滑铲</div>
  <div id="belt" role="group" aria-label="随身道具">
-  <button id="use" aria-describedby="lock" disabled>
+  <span id="gesture" hidden><b id="tapCue">双击赛道</b>使用道具</span>
+  <div id="use">
    <span class="slot" aria-hidden="true"><canvas width="128" height="128"></canvas></span>
    <span class="held"><strong id="itemName"></strong><span id="lock"></span></span>
-   <b id="invoke"></b>
-  </button>
+  </div>
  </div>
  <button class="icon" id="exit" aria-label="比赛菜单"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
 </section>
@@ -1028,5 +1025,5 @@ h1 img{display:block;width:100%;height:auto}
 <div id="overtime" hidden aria-hidden="true">加班</div>
 <div id="net" hidden></div>
 </main>
-<noscript>请使用支持 JavaScript 的浏览器打开试玩页。</noscript><script src="game-55f8def16e.js"></script>
+<noscript>请使用支持 JavaScript 的浏览器打开试玩页。</noscript><script src="audio-5852c2db02.js"></script><script src="game-21909cd0d1.js"></script>
 </body></html>
